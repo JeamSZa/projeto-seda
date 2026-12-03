@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // =================================
 
     if (localStorage.getItem("seda_logged_in") === "true") {
-        window.location.href = "./dashboard.html";
+        window.location.href = "./documentos.html";
         return;
     }
 
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
         message.textContent = "Login realizado com sucesso! Redirecionando...";
 
         setTimeout(function () {
-            window.location.href = "./dashboard.html";
+            window.location.href = "./documentos.html";
         }, 600);
 
     });
@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
             message.textContent = "Acesso como visitante autorizado. Redirecionando...";
 
             setTimeout(function () {
-                window.location.href = "./dashboard.html";
+                window.location.href = "./documentos.html";
             }, 600);
 
         });

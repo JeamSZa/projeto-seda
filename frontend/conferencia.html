@@ -19,102 +19,15 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS compartilhado -->
-    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/shared.css">
 
     <!-- CSS da página -->
     <link rel="stylesheet" href="css/conferencia.css">
 </head>
 
-<body>
+<body data-page="conferencia">
 
 <div class="app-container">
-
-    <!-- MENU LATERAL -->
-    <aside class="sidebar" id="sidebar">
-
-        <div class="sidebar-brand">
-            <div class="brand-icon">
-                <i class="bi bi-buildings-fill"></i>
-            </div>
-
-            <div>
-                <h2>S.E.D.A.</h2>
-                <p>Gestão documental<br>inteligente</p>
-            </div>
-        </div>
-
-        <div class="sidebar-section">
-            MENU PRINCIPAL
-        </div>
-
-        <nav class="sidebar-nav">
-
-            <a href="dashboard.html" class="nav-item">
-                <i class="bi bi-grid-1x2-fill"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="documentos.html" class="nav-item">
-                <i class="bi bi-folder2"></i>
-                <span>Documentos</span>
-            </a>
-
-            <a href="conferencia.html" class="nav-item active">
-                <i class="bi bi-clipboard-check"></i>
-                <span>Conferência</span>
-                <span class="nav-count" id="sidebarPending">0</span>
-            </a>
-
-            <a href="historico.html" class="nav-item">
-                <i class="bi bi-clock-history"></i>
-                <span>Histórico</span>
-            </a>
-
-            <a href="relatorios.html" class="nav-item">
-                <i class="bi bi-file-earmark-bar-graph"></i>
-                <span>Relatórios</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-section settings-title">
-            CONFIGURAÇÕES
-        </div>
-
-        <nav class="sidebar-nav">
-            <a href="configuracoes.html" class="nav-item">
-                <i class="bi bi-gear"></i>
-                <span>Configurações</span>
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <div class="company-brand">
-                <i class="bi bi-shield-check"></i>
-                <div>
-                    <strong>OTPRO CAPITAL</strong>
-                    <small>SOFIPE CORRETORA</small>
-                </div>
-            </div>
-
-            <div class="user-profile">
-                <div class="user-avatar">JS</div>
-
-                <div>
-                    <strong>João Silva</strong>
-                    <small>Administrador</small>
-                </div>
-
-                <button type="button" class="logout-button" id="logoutButton" title="Sair do sistema" aria-label="Sair do sistema">
-                    Sair
-                </button>
-            </div>
-
-        </div>
-
-    </aside>
-
 
     <!-- ÁREA PRINCIPAL -->
     <main class="main-content">
@@ -122,32 +35,27 @@
         <!-- CABEÇALHO -->
         <header class="topbar">
 
-            <button class="menu-toggle" id="menuToggle">
-                <i class="bi bi-list"></i>
-            </button>
-
-            <div class="breadcrumb-area">
-                <span>Principal</span>
-                <i class="bi bi-chevron-right"></i>
-                <strong>Conferência</strong>
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="breadcrumb">
+                    <span>Principal</span>
+                    <i class="bi bi-chevron-right"></i>
+                    <strong>Conferência</strong>
+                </div>
             </div>
 
             <div class="topbar-right">
-
-                <div class="current-date">
+                <div class="date-information">
                     <i class="bi bi-calendar3"></i>
                     <span id="currentDate"></span>
                 </div>
 
-                <button class="notification-button" id="notificationButton">
+                <button type="button" class="notification-button" id="notificationButton" aria-label="Notificações">
                     <i class="bi bi-bell"></i>
-                    <span class="notification-dot"></span>
+                    <span class="notification-indicator" aria-hidden="true" hidden></span>
                 </button>
-
-                <div class="top-user">
-                    <div class="user-avatar">JS</div>
-                    <strong>Olá, João!</strong>
-                </div>
 
             </div>
 
@@ -363,10 +271,21 @@
 
                         </div>
 
-                        <span class="ai-badge">
-                            <i class="bi bi-stars"></i>
-                            OCR LOCAL
-                        </span>
+                        <div class="data-header-actions">
+                            <button
+                                type="button"
+                                id="exportDocumentButton"
+                                class="btn-export-conference"
+                                disabled
+                            >
+                                <i class="bi bi-file-earmark-spreadsheet"></i>
+                                Exportar Excel
+                            </button>
+                            <span class="ai-badge" id="extractionMethodBadge">
+                                <i class="bi bi-stars"></i>
+                                EXTRAÇÃO LOCAL
+                            </span>
+                        </div>
 
                     </div>
 
@@ -384,183 +303,54 @@
 
                     <div class="alert alert-warning mx-3 mt-3 mb-0" id="ocrFeedback" role="status" hidden></div>
 
-                    <form id="conferenceForm">
-
-                        <!-- CLIENTE -->
-                        <div class="extracted-field">
-
-                            <div class="field-heading">
-
-                                <label for="clientName">Nome do cliente</label>
-
-                                <span class="confidence high">
-                                    Revisar
-                                </span>
-
-                            </div>
-
-                            <div class="input-icon">
-                                <i class="bi bi-person"></i>
-
-                                <input
-                                    type="text"
-                                    id="clientName"
-                                    class="form-control"
-                                    required
-                                    placeholder="Nome do cliente"
-                                >
-                            </div>
-
-                        </div>
-
-
-                        <!-- CPF -->
-                        <div class="extracted-field">
-
-                            <div class="field-heading">
-
-                                <label for="documentNumber">CPF / CNPJ</label>
-
-                                <span class="confidence high">
-                                    Revisar
-                                </span>
-
-                            </div>
-
-                            <div class="input-icon">
-                                <i class="bi bi-card-text"></i>
-
-                                <input
-                                    type="text"
-                                    id="documentNumber"
-                                    class="form-control"
-                                    required
-                                    placeholder="Documento do cliente"
-                                >
-                            </div>
-
-                        </div>
-
-
-                        <!-- PERÍODO -->
-                        <div class="extracted-field">
-
-                            <div class="field-heading">
-
-                                <label for="referencePeriod">Período de referência</label>
-
-                                <span class="confidence high">
-                                    Revisar
-                                </span>
-
-                            </div>
-
-                            <div class="input-icon">
-                                <i class="bi bi-calendar-range"></i>
-
-                                <input
-                                    type="text"
-                                    id="referencePeriod"
-                                    class="form-control"
-                                    required
-                                    placeholder="Período"
-                                >
-                            </div>
-
-                        </div>
-
-
-                        <!-- VALOR -->
-                        <div class="extracted-field">
-
-                            <div class="field-heading">
-
-                                <label for="documentValue">Valor financeiro (R$)</label>
-
-                                <span class="confidence medium">
-                                    Revisar
-                                </span>
-
-                            </div>
-
-                            <div class="input-icon">
-                                <i class="bi bi-currency-dollar"></i>
-
-                                <input
-                                    type="number"
-                                    id="documentValue"
-                                    class="form-control"
-                                    min="0"
-                                    step="0.01"
-                                    required
-                                    placeholder="0,00"
-                                >
-                            </div>
-
-                            <small class="field-warning">
-                                <i class="bi bi-exclamation-circle"></i>
-                                Recomenda-se verificar este valor.
+                    <div class="document-type-controls">
+                        <div class="document-type-select">
+                            <label for="documentTypeSelect">Tipo do documento</label>
+                            <select id="documentTypeSelect" class="form-select" disabled>
+                                <option value="">Carregando tipos...</option>
+                            </select>
+                            <small id="documentTypeNote">
+                                Os schemas iniciais são provisórios e precisam ser validados.
                             </small>
-
                         </div>
-
-
-                        <!-- BANCO -->
-                        <div class="extracted-field">
-
-                            <div class="field-heading">
-
-                                <label for="bankName">Instituição financeira</label>
-
-                                <span class="confidence high">
-                                    Revisar
-                                </span>
-
-                            </div>
-
-                            <div class="input-icon">
-                                <i class="bi bi-bank"></i>
-
-                                <input
-                                    type="text"
-                                    id="bankName"
-                                    class="form-control"
-                                    required
-                                    placeholder="Nome do banco"
-                                >
-                            </div>
-
+                        <button
+                            type="button"
+                            id="reextractDocumentButton"
+                            class="btn-reextract"
+                            disabled
+                        >
+                            <i class="bi bi-arrow-repeat"></i>
+                            Aplicar tipo e reextrair
+                        </button>
+                        <div class="privacy-consent">
+                            <input
+                                type="checkbox"
+                                id="confirmFreeTierPrivacy"
+                                aria-describedby="freeTierPrivacyHelp"
+                            >
+                            <label for="confirmFreeTierPrivacy" id="freeTierPrivacyHelp">
+                                No tier gratuito, confirme somente para documentos sintéticos ou
+                                devidamente anonimizados. Sem confirmação, a reextração será local.
+                                A aplicação não verifica anonimização.
+                            </label>
                         </div>
+                    </div>
 
-
-                        <!-- OBSERVAÇÕES -->
-                        <div class="extracted-field">
-
-                            <div class="field-heading">
-                                <label for="observations">Observações da conferência</label>
-                            </div>
-
-                            <textarea
-                                id="observations"
-                                class="form-control"
-                                rows="3"
-                                placeholder="Adicione observações sobre o documento..."
-                            ></textarea>
-
-                        </div>
-
-                        <div class="extracted-field">
-                            <div class="field-heading">
-                                <label for="rawText">Texto reconhecido pelo OCR</label>
-                            </div>
-                            <textarea
-                                id="rawText"
-                                class="form-control"
-                                rows="5"
-                                readonly
-                                placeholder="O texto reconhecido aparecerá aqui."
-                            ></textarea>
-                        </div>
+                    <form id="conferenceForm">
+                        <p class="confidence-review-help">
+                            Campos de baixa confiança aparecem primeiro e precisam ser editados
+                            ou confirmados antes de aprovar.
+                        </p>
+                        <div id="dynamicFields"></div>
+                        <p
+                            id="approvalReviewStatus"
+                            class="approval-review-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        >
+                            Edite ou confirme cada campo destacado para habilitar a aprovação.
+                        </p>
 
                         <!-- AÇÕES -->
                         <div class="action-buttons">
@@ -718,6 +508,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- JAVASCRIPT -->
+<script src="./js/layout.js"></script>
 <script src="./js/api.js"></script>
 <script src="js/conferencia.js"></script>
 <script src="./js/session.js"></script>

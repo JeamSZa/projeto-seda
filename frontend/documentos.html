@@ -18,106 +18,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- CSS do Dashboard compartilhado -->
-    <link rel="stylesheet" href="./css/dashboard.css">
+    <!-- CSS compartilhado -->
+    <link rel="stylesheet" href="./css/shared.css">
 
     <!-- CSS específico -->
     <link rel="stylesheet" href="./css/documentos.css">
 </head>
 
-<body>
+<body data-page="documentos">
 
 <div class="app-container">
-
-    <!-- MENU LATERAL -->
-    <aside class="sidebar" id="sidebar">
-
-        <div class="sidebar-brand">
-            <div class="brand-symbol">
-                <i class="bi bi-buildings-fill"></i>
-            </div>
-
-            <div class="brand-info">
-                <h2>S.E.D.A.</h2>
-                <span>Gestão documental inteligente</span>
-            </div>
-        </div>
-
-        <div class="menu-section-title">MENU PRINCIPAL</div>
-
-        <nav class="sidebar-nav">
-
-            <a href="./dashboard.html" class="nav-item">
-                <i class="bi bi-grid-fill"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="./documentos.html" class="nav-item active">
-                <i class="bi bi-folder2-open"></i>
-                <span>Documentos</span>
-                <span class="nav-number" id="menuDocumentCount">12</span>
-            </a>
-
-            <a href="./conferencia.html" class="nav-item">
-                <i class="bi bi-clipboard-check"></i>
-                <span>Conferência</span>
-            </a>
-
-            <a href="./historico.html" class="nav-item">
-                <i class="bi bi-clock-history"></i>
-                <span>Histórico</span>
-            </a>
-
-            <a href="./relatorios.html" class="nav-item">
-                <i class="bi bi-file-earmark-bar-graph"></i>
-                <span>Relatórios</span>
-            </a>
-
-        </nav>
-
-        <div class="menu-section-title settings-title">
-            CONFIGURAÇÕES
-        </div>
-
-        <nav class="sidebar-nav">
-
-            <a href="./configuracoes.html" class="nav-item">
-                <i class="bi bi-gear"></i>
-                <span>Configurações</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <div class="company-mini">
-                <i class="bi bi-shield-check"></i>
-
-                <div>
-                    <strong>OTPRO CAPITAL</strong>
-                    <span>SOFIPE CORRETORA</span>
-                </div>
-            </div>
-
-            <div class="user-profile">
-
-                <div class="user-avatar">JS</div>
-
-                <div class="user-information">
-                    <strong>João Silva</strong>
-                    <span>Administrador</span>
-                </div>
-
-                <button type="button" class="logout-button" id="logoutButton" title="Sair do sistema" aria-label="Sair do sistema">
-                    Sair
-                </button>
-
-            </div>
-
-        </div>
-
-    </aside>
-
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
@@ -127,7 +37,7 @@
 
             <div class="topbar-left">
 
-                <button class="menu-toggle" id="menuToggle">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
                     <i class="bi bi-list"></i>
                 </button>
 
@@ -146,16 +56,10 @@
                     <span id="currentDate"></span>
                 </div>
 
-                <button class="notification-button" id="notificationButton">
+                <button type="button" class="notification-button" id="notificationButton" aria-label="Notificações">
                     <i class="bi bi-bell"></i>
-                    <span class="notification-indicator"></span>
+                    <span class="notification-indicator" aria-hidden="true" hidden></span>
                 </button>
-
-                <div class="topbar-user">
-                    <div class="topbar-avatar">JS</div>
-                    <span>Olá, João!</span>
-                    <i class="bi bi-chevron-down"></i>
-                </div>
 
             </div>
 
@@ -189,22 +93,8 @@
             </div>
 
 
-            <!-- INDICADORES -->
+            <!-- CONTADORES POR STATUS -->
             <div class="document-metrics">
-
-                <div class="document-metric-card">
-
-                    <div class="document-metric-icon blue">
-                        <i class="bi bi-files"></i>
-                    </div>
-
-                    <div>
-                        <span>Total de documentos</span>
-                        <h2 id="totalDocuments">12</h2>
-                    </div>
-
-                </div>
-
 
                 <div class="document-metric-card">
 
@@ -213,12 +103,11 @@
                     </div>
 
                     <div>
-                        <span>Pendentes</span>
-                        <h2 id="pendingDocuments">3</h2>
+                        <span>Pendente</span>
+                        <h2 id="pendingDocuments">—</h2>
                     </div>
 
                 </div>
-
 
                 <div class="document-metric-card">
 
@@ -227,12 +116,24 @@
                     </div>
 
                     <div>
-                        <span>Concluídos</span>
-                        <h2 id="approvedDocuments">7</h2>
+                        <span>Aprovado</span>
+                        <h2 id="approvedDocuments">—</h2>
                     </div>
 
                 </div>
 
+                <div class="document-metric-card">
+
+                    <div class="document-metric-icon red">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Rejeitado</span>
+                        <h2 id="rejectedDocuments">—</h2>
+                    </div>
+
+                </div>
 
                 <div class="document-metric-card">
 
@@ -241,8 +142,8 @@
                     </div>
 
                     <div>
-                        <span>Com erro</span>
-                        <h2 id="errorDocuments">2</h2>
+                        <span>Erro</span>
+                        <h2 id="errorDocuments">—</h2>
                     </div>
 
                 </div>
@@ -305,6 +206,21 @@
 
                 </div>
 
+                <div class="privacy-consent" role="note">
+                    <input
+                        type="checkbox"
+                        id="confirmFreeTierPrivacy"
+                        aria-describedby="freeTierPrivacyHelp"
+                    >
+                    <label for="confirmFreeTierPrivacy" id="freeTierPrivacyHelp">
+                        Se a extração Gemini estiver configurada no tier gratuito,
+                        marque somente se este arquivo for sintético ou tiver sido
+                        devidamente anonimizado. Sem confirmação, a extração será
+                        local. O sistema não detecta dados pessoais nem verifica
+                        anonimização.
+                    </label>
+                </div>
+
                 <div id="uploadFeedback" class="upload-feedback"></div>
 
             </div>
@@ -320,10 +236,21 @@
                         <p>Consulte e gerencie os documentos enviados.</p>
                     </div>
 
-                    <button class="export-button" id="exportButton">
-                        <i class="bi bi-download"></i>
-                        Exportar lista
-                    </button>
+                    <div class="documents-export-actions">
+                        <button
+                            class="export-button batch-export-button"
+                            id="exportSelectedButton"
+                            disabled
+                        >
+                            <i class="bi bi-file-earmark-spreadsheet"></i>
+                            Exportar selecionados
+                            (<span id="selectedDocumentCount">0</span>)
+                        </button>
+                        <button class="export-button" id="exportButton">
+                            <i class="bi bi-download"></i>
+                            Exportar lista
+                        </button>
+                    </div>
 
                 </div>
 
@@ -366,6 +293,14 @@
 
                         <thead>
                             <tr>
+                                <th class="selection-header">
+                                    <input
+                                        type="checkbox"
+                                        id="selectAllApproved"
+                                        aria-label="Selecionar todos os documentos aprovados visíveis"
+                                        disabled
+                                    >
+                                </th>
                                 <th>DOCUMENTO</th>
                                 <th>FORMATO</th>
                                 <th>DATA DE ENVIO</th>
@@ -493,6 +428,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- JAVASCRIPT -->
+<script src="./js/layout.js"></script>
 <script src="./js/api.js"></script>
 <script src="./js/documentos.js"></script>
 <script src="./js/session.js"></script>

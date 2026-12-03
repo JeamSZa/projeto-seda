@@ -37,10 +37,29 @@ function sedaGetDocuments(includeFields = false) {
     return sedaRequest(`/documents${query}`);
 }
 
-function sedaUploadDocument(file) {
+function sedaGetDocumentTypes() {
+    return sedaRequest("/document-types");
+}
+
+function sedaUploadDocument(file, confirmFreeTierPrivacy = false) {
     const body = new FormData();
     body.append("file", file);
+    body.append(
+        "confirm_free_tier_privacy",
+        String(confirmFreeTierPrivacy)
+    );
     return sedaRequest("/documents", { method: "POST", body });
+}
+
+function sedaReextractDocument(id, documentType, confirmFreeTierPrivacy = false) {
+    return sedaRequest(`/documents/${encodeURIComponent(id)}/reextract`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            document_type: documentType,
+            confirm_free_tier_privacy: confirmFreeTierPrivacy
+        })
+    });
 }
 
 function sedaUpdateDocument(id, fields, status) {
@@ -57,6 +76,46 @@ function sedaFileUrl(id) {
 
 function sedaExportUrl(id) {
     return `${SEDA_API_BASE_URL}/documents/${encodeURIComponent(id)}/export`;
+}
+
+async function sedaDownloadExport(url, filename) {
+    let response;
+    try {
+        response = await fetch(url);
+    } catch (error) {
+        throw new Error(
+            "Não foi possível conectar à API. Verifique se o backend está em execução."
+        );
+    }
+
+    if (!response.ok) {
+        const contentType = response.headers.get("content-type") || "";
+        const payload = contentType.includes("application/json")
+            ? await response.json()
+            : await response.text();
+        const detail = payload && typeof payload === "object"
+            ? payload.detail
+            : payload;
+        throw new Error(
+            detail || `Falha na comunicação com a API (${response.status}).`
+        );
+    }
+
+    const downloadUrl = URL.createObjectURL(await response.blob());
+    sedaDownload(downloadUrl, filename);
+}
+
+function sedaExportDocument(id, filename) {
+    return sedaDownloadExport(sedaExportUrl(id), filename);
+}
+
+function sedaExportDocuments(ids = [], status = "approved") {
+    const query = new URLSearchParams({ status });
+    if (ids.length) query.set("ids", ids.join(","));
+    return sedaDownloadExport(
+        `${SEDA_API_BASE_URL}/export?${query.toString()}`,
+        `documentos_${status}.xlsx`
+    );
 }
 
 function sedaFieldMap(fields = []) {
@@ -148,6 +207,21 @@ function sedaClearPageError() {
         banner.hidden = true;
         banner.textContent = "";
     }
+}
+
+function sedaSetUnreadNotifications(count) {
+    const button = document.getElementById("notificationButton");
+    const indicator = button?.querySelector(".notification-indicator");
+    if (!button || !indicator) return;
+
+    const unreadCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+    indicator.hidden = unreadCount === 0;
+    button.setAttribute(
+        "aria-label",
+        unreadCount
+            ? `Notificações: ${unreadCount} documento(s) pendente(s) de leitura`
+            : "Notificações: nenhuma pendência de leitura"
+    );
 }
 
 function sedaShowPageMessage(message) {
