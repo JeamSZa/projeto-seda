@@ -2,12 +2,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const $ = id => document.getElementById(id);
     const user = window.sedaGetUser?.() || {};
     const canManage = ["admin", "super_admin"].includes(user.role);
-<<<<<<< HEAD
     const canReview = canManage || user.role === "user";
     const canReextract = canReview;
     const canReject = canReview;
-=======
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     const LOW_CONFIDENCE_THRESHOLD = 0.8;
     const select = $("documentSelect");
     const form = $("conferenceForm");
@@ -58,26 +55,16 @@ document.addEventListener("DOMContentLoaded", () => {
     function setFormEnabled(enabled) {
         const canEdit = Boolean(
             enabled &&
-<<<<<<< HEAD
             canReview &&
-=======
-            canManage &&
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
             currentDocument &&
             currentDocument.status === "review" &&
             documentTypeSelect.value === currentDocument.document_type
         );
         const canChooseType = Boolean(
             enabled &&
-<<<<<<< HEAD
             canReextract &&
             currentDocument &&
             ["review", "erro_extracao"].includes(currentDocument.status) &&
-=======
-            canManage &&
-            currentDocument &&
-            currentDocument.status === "review" &&
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
             documentTypes.length > 0
         );
         fieldsContainer.querySelectorAll("input, textarea, button").forEach(control => {
@@ -85,11 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? false
                 : !canEdit || control.dataset.readonly === "true";
         });
-<<<<<<< HEAD
         $("rejectButton").disabled = !canEdit || !canReject;
-=======
-        $("rejectButton").disabled = !canEdit;
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         documentTypeSelect.disabled = !canChooseType;
         reextractButton.disabled = !canChooseType ||
             documentTypeSelect.value === currentDocument.document_type;
@@ -113,11 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function updateApprovalReviewStatus(canEdit = Boolean(
-<<<<<<< HEAD
         canReview &&
-=======
-        canManage &&
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         currentDocument &&
         currentDocument.status === "review" &&
         documentTypeSelect.value === currentDocument.document_type
@@ -559,11 +538,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? "O texto foi lido, mas não contém dados reconhecíveis para este tipo de documento. Confira os campos ou preencha-os manualmente."
                 : "Nenhum dado legível foi reconhecido para este tipo de documento. Confira o arquivo ou preencha os campos manualmente.";
         }
-<<<<<<< HEAD
         $("exportDocumentButton").disabled = !doc || !canReview;
-=======
-        $("exportDocumentButton").disabled = !doc || !canManage;
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         $("ocrFeedback").hidden = !feedback;
         $("ocrFeedback").textContent = feedback;
         const fallbackWarning = doc?.extraction_source === "local_fallback"
@@ -608,12 +583,8 @@ document.addEventListener("DOMContentLoaded", () => {
         $("pendingCount").textContent = pending === 1
             ? "1 documento pendente"
             : `${pending} documentos pendentes`;
-<<<<<<< HEAD
         const sidebarPending = $("sidebarPending");
         if (sidebarPending) sidebarPending.textContent = String(pending);
-=======
-        $("sidebarPending").textContent = String(pending);
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         sedaSetUnreadNotifications(pending);
     }
 
@@ -911,11 +882,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } finally {
             button.disabled = currentDocument !== doc ||
                 select.value !== doc.id ||
-<<<<<<< HEAD
                 !canReview;
-=======
-                !canManage;
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         }
     });
 

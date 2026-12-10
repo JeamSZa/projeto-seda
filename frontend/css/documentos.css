@@ -592,7 +592,6 @@
     color: var(--seda-danger);
 }
 
-<<<<<<< HEAD
 .file-action.user-delete {
     display: inline-flex;
     width: auto;
@@ -602,8 +601,6 @@
     font-size: 0.75rem;
 }
 
-=======
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 .documents-table-footer {
     display: flex;
     justify-content: space-between;

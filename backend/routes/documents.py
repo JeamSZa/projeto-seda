@@ -12,11 +12,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 
 from .. import config
-<<<<<<< HEAD
 from ..auth.deps import audit, authorized_document_row, get_current_user
-=======
-from ..auth.deps import audit, authorized_document_row, get_current_user, require_roles
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 from ..database import (
     connect_db,
     get_document_row,
@@ -164,11 +160,7 @@ def validate_extraction_request(
 TRANSIENT_FAILURES = {"rate_limited", "timeout", "provider_unavailable"}
 FAILURE_STATUS_CODES = {
     "configuration_error": 400,
-<<<<<<< HEAD
     "invalid_credentials": 502,
-=======
-    "invalid_credentials": 401,
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     "permission_denied": 403,
     "model_unavailable": 404,
     "invalid_response": 502,
@@ -561,14 +553,7 @@ def list_document_types() -> list[dict]:
     return get_document_type_options()
 
 
-<<<<<<< HEAD
 @router.post("/documents/{doc_id}/reextract")
-=======
-@router.post(
-    "/documents/{doc_id}/reextract",
-    dependencies=[Depends(require_roles("admin", "super_admin"))],
-)
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 async def reextract_document(
     doc_id: str,
     payload: ReextractionRequest,
@@ -714,14 +699,7 @@ async def reextract_document(
     return response
 
 
-<<<<<<< HEAD
 @router.put("/documents/{doc_id}")
-=======
-@router.put(
-    "/documents/{doc_id}",
-    dependencies=[Depends(require_roles("admin", "super_admin"))],
-)
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 def update_document(
     doc_id: str,
     update: FieldsUpdate,
@@ -778,14 +756,7 @@ def update_document(
     }
 
 
-<<<<<<< HEAD
 @router.delete("/documents/{doc_id}")
-=======
-@router.delete(
-    "/documents/{doc_id}",
-    dependencies=[Depends(require_roles("admin", "super_admin"))],
-)
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 def delete_document(
     doc_id: str,
     request: Request,

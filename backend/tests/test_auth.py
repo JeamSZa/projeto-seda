@@ -9,23 +9,15 @@ import tempfile
 import unittest
 import uuid
 from datetime import datetime, timedelta, timezone
-<<<<<<< HEAD
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
-=======
-from pathlib import Path
-from unittest.mock import patch
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 
 import jwt
 import pymupdf
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
-<<<<<<< HEAD
 from openpyxl import load_workbook
-=======
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 
 from backend import config, database, main
 from backend.routes import auth as auth_routes
@@ -191,7 +183,6 @@ class AuthenticationTests(unittest.TestCase):
             self.user_a, "GET", "/dashboard/summary"
         ).json()
         self.assertEqual(summary["counts"]["total"], 1)
-<<<<<<< HEAD
         own_approved_doc = self.insert_document(
             self.user_a["id"],
             status="approved",
@@ -200,8 +191,6 @@ class AuthenticationTests(unittest.TestCase):
             self.user_b["id"],
             status="approved",
         )
-=======
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         for path in (
             other_path,
             f"/files/{other_doc}",
@@ -211,14 +200,6 @@ class AuthenticationTests(unittest.TestCase):
             self.assertEqual(self.request_as(self.user_a, "GET", path).status_code, 404)
 
         forbidden = [
-<<<<<<< HEAD
-=======
-            ("PUT", own_path, {"json": {"fields": [], "status": "approved"}}),
-            ("POST", f"{own_path}/reextract", {"json": {"document_type": "generico"}}),
-            ("DELETE", own_path, {}),
-            ("GET", f"{own_path}/export", {}),
-            ("GET", "/export", {}),
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
             ("POST", "/templates", {"json": {"name": "Teste", "columns": ["A"]}}),
             ("DELETE", "/templates/not-found", {}),
         ]
@@ -228,7 +209,6 @@ class AuthenticationTests(unittest.TestCase):
                     self.request_as(self.user_a, method, path, **kwargs).status_code,
                     403,
                 )
-<<<<<<< HEAD
         self.assertEqual(
             self.request_as(
                 self.user_a,
@@ -348,8 +328,6 @@ class AuthenticationTests(unittest.TestCase):
         deleted_own = self.request_as(self.user_a, "DELETE", own_path)
         self.assertEqual(deleted_own.status_code, 200)
         self.assertFalse((self.upload_dir / f"{own_doc}.pdf").exists())
-=======
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         for path in ("/users", "/audit-log"):
             self.assertEqual(self.request_as(self.user_a, "GET", path).status_code, 403)
         self.assertEqual(
@@ -569,7 +547,6 @@ class AuthenticationTests(unittest.TestCase):
         )
         self.assertEqual(cannot_remove_last.status_code, 409)
 
-<<<<<<< HEAD
     def test_super_admin_can_delete_user_and_preserves_owned_data(self) -> None:
         actor = self.super_admin
         target_id = self.user_a["id"]
@@ -649,8 +626,6 @@ class AuthenticationTests(unittest.TestCase):
             409,
         )
 
-=======
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     def test_super_admin_can_change_email_and_email_is_unique(self) -> None:
         actor = self.super_admin
         changed = self.request_as(

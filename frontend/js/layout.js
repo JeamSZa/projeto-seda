@@ -46,7 +46,6 @@
     ];
     const visibleLinks = links.filter(([key]) => {
         if (user.role === "user") {
-<<<<<<< HEAD
             return [
                 "dashboard",
                 "documentos",
@@ -54,9 +53,6 @@
                 "conferencia",
                 "exportacao"
             ].includes(key);
-=======
-            return ["dashboard", "documentos", "notificacoes"].includes(key);
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         }
         if (key === "conferencia" || key === "exportacao") {
             return activePage === key;

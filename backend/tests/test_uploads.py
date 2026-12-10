@@ -414,7 +414,6 @@ class DocumentUploadApiTests(unittest.TestCase):
         self.assertIn("permissões", message)
         self.assertEqual(len(list(self.upload_dir.iterdir())), 1)
 
-<<<<<<< HEAD
     def test_rejected_gemini_key_does_not_return_session_unauthorized(self) -> None:
         settings = LLMSettings(
             provider="gemini",
@@ -451,8 +450,6 @@ class DocumentUploadApiTests(unittest.TestCase):
         self.assertEqual(detail["status"], "erro_extracao")
         self.assertEqual(len(list(self.upload_dir.iterdir())), 1)
 
-=======
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     def test_invalid_pdf_is_rejected_and_removed(self) -> None:
         response = self.client.post(
             "/documents",

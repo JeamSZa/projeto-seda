@@ -1,8 +1,4 @@
 {
-<<<<<<< HEAD
     "python.terminal.activateEnvironment": false,
     "python.terminal.useEnvFile": true
-=======
-    "python.terminal.activateEnvironment": false
->>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 }
