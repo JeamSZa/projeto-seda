@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142a3b">
+
+    <title>S.E.D.A. | Conferência Inteligente</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/app.css">
+    <link rel="stylesheet" href="css/conferencia.css">
+</head>
+
+<body data-page="conferencia">
+
+<div class="app-container">
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- CONTEÚDO -->
+        <section class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="section-label">
+                        <span class="label-dot"></span>
+                        ANÁLISE DOCUMENTAL
+                    </span>
+
+                    <h1>Revise os dados extraídos</h1>
+
+                    <p>
+                    Compare o arquivo original com os dados, corrija os campos necessários e aprove para exportar.
+                    </p>
+                </div>
+
+                <div class="pending-indicator">
+                    <i class="bi bi-hourglass-split"></i>
+                    <strong id="pendingCount">Carregando pendências...</strong>
+                </div>
+
+            </div>
+
+            <nav class="workflow-progress" aria-label="Etapas da extração">
+                <a class="workflow-step is-complete" href="./documentos.html">
+                    <span class="workflow-step-number"><i class="bi bi-check-lg"></i></span>
+                    <span>Enviar e configurar</span>
+                </a>
+                <span class="workflow-connector is-complete" aria-hidden="true"></span>
+                <a class="workflow-step is-current" href="./conferencia.html" aria-current="step">
+                    <span class="workflow-step-number">2</span>
+                    <span>Revisar dados</span>
+                </a>
+                <span class="workflow-connector" aria-hidden="true"></span>
+                <a class="workflow-step" href="./exportacao.html">
+                    <span class="workflow-step-number">3</span>
+                    <span>Exportar</span>
+                </a>
+            </nav>
+
+
+            <!-- SELEÇÃO DO DOCUMENTO -->
+            <section class="selection-card">
+
+                <div class="selection-field">
+
+                    <label for="documentSelect">Documento em análise</label>
+
+                    <select id="documentSelect" class="form-select">
+                        <option value="">Carregando documentos...</option>
+                    </select>
+
+                </div>
+
+                <div class="document-status" id="documentStatus">
+                    <span class="status-dot"></span>
+                    Carregando documento...
+                </div>
+
+            </section>
+
+            <div class="conference-mobile-tabs" role="tablist" aria-label="Painéis da conferência">
+                <button type="button" role="tab" aria-selected="true" aria-controls="document-panel" data-conference-panel="document-panel">
+                    Documento
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="data-panel" data-conference-panel="data-panel">
+                    Dados extraídos
+                </button>
+            </div>
+
+            <!-- ÁREA DE CONFERÊNCIA -->
+            <div class="conference-grid" data-mobile-panel="document-panel">
+
+
+                <!-- DOCUMENTO ORIGINAL -->
+                <section class="panel-card document-panel" id="document-panel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title">
+
+                            <i class="bi bi-file-earmark-pdf"></i>
+
+                            <div>
+                                <h2>Documento original</h2>
+                                <p>Visualização do arquivo enviado</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFORMAÇÕES DO ARQUIVO -->
+                    <div class="file-information">
+
+                        <div class="file-name-area">
+                            <i class="bi bi-file-earmark-text"></i>
+
+                            <div>
+                                <strong id="originalFileName">Nenhum documento selecionado</strong>
+                                <small id="fileMetadata">Selecione um documento para visualizar</small>
+                            </div>
+                        </div>
+
+                        <a href="#" id="downloadFile" class="download-file" hidden download>
+                            <i class="bi bi-download"></i>
+                            Baixar
+                        </a>
+
+                    </div>
+
+
+                    <!-- CONTROLES DE VISUALIZAÇÃO -->
+                    <div class="viewer-toolbar">
+
+                        <div class="viewer-label">
+                            <i class="bi bi-eye"></i>
+                            Visualizador
+                        </div>
+
+                        <div class="zoom-controls">
+
+                            <button type="button" id="zoomOut" title="Diminuir zoom">
+                                <i class="bi bi-dash-lg"></i>
+                            </button>
+
+                            <span id="zoomValue">100%</span>
+
+                            <button type="button" id="zoomIn" title="Aumentar zoom">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+
+                            <button type="button" id="zoomReset" title="Restaurar zoom">
+                                <i class="bi bi-arrows-angle-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VISUALIZAÇÃO -->
+                    <div class="document-viewer" id="documentViewer">
+
+                        <div class="preview-placeholder" id="documentPlaceholder">
+
+                            <i class="bi bi-file-earmark-pdf pdf-placeholder-icon"></i>
+
+                            <h3>Selecione um documento</h3>
+
+                            <p>O arquivo selecionado será exibido aqui.</p>
+
+                        </div>
+
+                        <div class="preview-transform" id="previewTransform">
+
+                            <iframe id="pdfPreview" title="Visualização do PDF" hidden></iframe>
+
+                            <img id="imagePreview" alt="Imagem do documento" hidden>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="viewer-footer">
+                        <i class="bi bi-info-circle"></i>
+                        Os documentos são exibidos pelo visualizador do navegador.
+                    </div>
+
+                </section>
+
+
+
+                <!-- DADOS EXTRAÍDOS -->
+                <section class="panel-card data-panel" id="data-panel">
+
+                    <div class="panel-header data-header">
+
+                        <div class="panel-title">
+
+                            <i class="bi bi-cpu"></i>
+
+                            <div>
+                                <h2>Informações extraídas</h2>
+                                <p>Confira e corrija os dados identificados</p>
+                            </div>
+
+                        </div>
+
+                        <div class="data-header-actions">
+                            <span class="ai-badge" id="extractionMethodBadge">
+                                <i class="bi bi-stars"></i>
+                                EXTRAÇÃO LOCAL
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="extraction-summary">
+
+                        <div>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Campos identificados</span>
+                        </div>
+
+                        <strong id="fieldCount">0 campos preenchidos</strong>
+
+                    </div>
+
+                    <div class="alert alert-warning mx-3 mt-3 mb-0" id="ocrFeedback" role="status" hidden></div>
+                    <div class="alert alert-warning mx-3 mt-3 mb-0" id="extractionWarning" role="status" hidden></div>
+
+                    <div class="document-type-controls">
+                        <div class="document-type-select">
+                            <label for="documentTypeSelect">Tipo do documento</label>
+                            <select id="documentTypeSelect" class="form-select" disabled>
+                                <option value="">Carregando tipos...</option>
+                            </select>
+                            <small id="documentTypeNote">
+                                Os schemas iniciais são provisórios e precisam ser validados.
+                            </small>
+                        </div>
+                        <div class="privacy-consent">
+                            <input
+                                type="checkbox"
+                                id="confirmFreeTierPrivacy"
+                                aria-describedby="freeTierPrivacyHelp"
+                            >
+                            <label for="confirmFreeTierPrivacy" id="freeTierPrivacyHelp">
+                                Autorizo o envio deste arquivo ao Gemini para extração.
+                                Marque somente se ele for fictício ou não tiver dados que
+                                identifiquem pessoas. O S.E.D.A. não verifica isso. Sem
+                                autorização, a extração padrão será local; os modos
+                                personalizado e automático não serão processados.
+                            </label>
+                        </div>
+                    </div>
+
+                    <form id="conferenceForm">
+                        <p class="confidence-review-help">
+                            Campos de baixa confiança aparecem primeiro e precisam ser editados
+                            ou confirmados antes de aprovar.
+                        </p>
+                        <div id="dynamicFields"></div>
+                        <p
+                            id="approvalReviewStatus"
+                            class="approval-review-status"
+                            role="status"
+                            aria-live="polite"
+                            hidden
+                        >
+                            Edite ou confirme cada campo destacado para habilitar a aprovação.
+                        </p>
+
+                    </form>
+
+                    <div class="action-buttons" aria-label="Ações do documento">
+                        <button type="button" id="rejectButton" class="btn-reject">
+                            <i class="bi bi-x-circle" aria-hidden="true"></i>
+                            Rejeitar
+                        </button>
+                        <button
+                            type="button"
+                            id="reextractDocumentButton"
+                            class="btn-reextract"
+                            disabled
+                        >
+                            <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                            Reextrair
+                        </button>
+                        <button
+                            type="button"
+                            id="exportDocumentButton"
+                            class="btn-export-conference"
+                            disabled
+                        >
+                            <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>
+                            Exportar
+                        </button>
+                        <button type="submit" id="approveButton" class="btn-approve" form="conferenceForm">
+                            <i class="bi bi-check-circle" aria-hidden="true"></i>
+                            Aprovar
+                        </button>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+        <footer class="page-footer">
+            S.E.D.A. | Otpro Capital - Sofipe Corretora
+            <span>Gestão documental inteligente</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+
+<!-- MODAL DE REJEIÇÃO -->
+<!-- MODAL: ORIGEM DO VALOR NO ARQUIVO -->
+<div class="modal fade" id="originModal" tabindex="-1" aria-labelledby="originModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content custom-modal">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="originModalTitle">
+                        <i class="bi bi-crosshair"></i>
+                        Origem do valor
+                    </h5>
+                    <small id="originFieldName" class="origin-field-name"></small>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                <p id="originMessage" class="origin-message" role="status"></p>
+                <div class="origin-stage" id="originStage">
+                    <img id="originImage" alt="Página do documento original com o trecho destacado" hidden>
+                    <div id="originHighlights" aria-hidden="true"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content custom-modal">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-exclamation-circle"></i>
+                    Rejeitar documento
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <p>Informe o motivo da rejeição deste documento.</p>
+
+                <label for="rejectionReason" class="form-label">
+                    Justificativa
+                </label>
+
+                <textarea
+                    id="rejectionReason"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Descreva o motivo da rejeição..."
+                    required
+                ></textarea>
+
+                <small class="text-danger" id="rejectionError" hidden>
+                    Informe uma justificativa antes de continuar.
+                </small>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="btn-cancel" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button" class="btn-reject" id="confirmReject">
+                    Confirmar rejeição
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL DE RESULTADO -->
+<div class="modal fade" id="resultModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content result-modal">
+
+            <div class="modal-body text-center">
+
+                <div class="result-icon" id="resultIcon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <h3 id="resultTitle">Documento aprovado!</h3>
+
+                <p id="resultMessage"></p>
+
+                <button
+                    type="button"
+                    class="btn-approve result-close"
+                    data-bs-dismiss="modal"
+                >
+                    Entendi
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JAVASCRIPT -->
+<script src="./js/session.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/layout.js"></script>
+<script src="./js/conferencia.js"></script>
+</body></html>
