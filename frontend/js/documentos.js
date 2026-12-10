@@ -2,8 +2,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const $ = id => document.getElementById(id);
     const user = window.sedaGetUser?.() || {};
     const canManage = ["admin", "super_admin"].includes(user.role);
+<<<<<<< HEAD
     const canDeleteDocuments = canManage || user.role === "user";
     const canExportDocuments = canManage || user.role === "user";
+=======
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     const fileInput = $("fileInput");
     const uploadZone = $("uploadZone");
     const tableBody = $("documentsTableBody");
@@ -31,8 +34,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const uploadProgress = $("uploadProgress");
     const uploadProgressBar = $("uploadProgressBar");
     const uploadProgressTrack = $("uploadProgressTrack");
+<<<<<<< HEAD
     $("exportSelectedButton").hidden = !canExportDocuments;
     $("selectAllHeader").hidden = !canExportDocuments;
+=======
+    $("exportSelectedButton").hidden = !canManage;
+    $("selectAllHeader").hidden = !canManage;
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     $("saveTemplateButton").hidden = !canManage;
     $("deleteTemplateButton").hidden = !canManage;
     const ACCEPTED_TYPES = [
@@ -379,7 +387,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const row = document.createElement("tr");
             const selectionCell = document.createElement("td");
             selectionCell.className = "document-selection-cell";
+<<<<<<< HEAD
             selectionCell.hidden = !canExportDocuments;
+=======
+            selectionCell.hidden = !canManage;
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
             const selection = document.createElement("input");
             selection.type = "checkbox";
             selection.className = "document-selection-checkbox";
@@ -473,13 +485,19 @@ document.addEventListener("DOMContentLoaded", () => {
                     doc.id
                 ));
             }
+<<<<<<< HEAD
             if (canDeleteDocuments) {
                 const deleteAction = createAction(
+=======
+            if (canManage) {
+                actions.append(createAction(
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
                     "bi-trash",
                     "Excluir documento",
                     "delete",
                     doc.id,
                     true
+<<<<<<< HEAD
                 );
                 if (user.role === "user") {
                     deleteAction.classList.add("user-delete");
@@ -488,6 +506,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     deleteAction.append(label);
                 }
                 actions.append(deleteAction);
+=======
+                ));
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
             }
             actionsCell.appendChild(actions);
             row.appendChild(actionsCell);

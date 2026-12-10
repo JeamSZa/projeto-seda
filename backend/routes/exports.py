@@ -10,17 +10,28 @@ from typing import Literal
 import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
+<<<<<<< HEAD
 from ..auth.deps import audit, authorized_document_row, get_current_user
 from fastapi.responses import StreamingResponse
 
 from ..database import connect_db, read_document_fields
+=======
+from ..auth.deps import audit, require_roles
+from fastapi.responses import StreamingResponse
+
+from ..database import connect_db, get_document_row, read_document_fields
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 from ..extraction.llm import TABLE_ROWS_KEY
 from ..extraction.schemas import DEFAULT_DOCUMENT_TYPE, get_document_type
 from ..standardize import csv_text, display_text, json_value, standardize_value
 
 
 logger = logging.getLogger("seda")
+<<<<<<< HEAD
 router = APIRouter(dependencies=[Depends(get_current_user)])
+=======
+router = APIRouter(dependencies=[Depends(require_roles("admin", "super_admin"))])
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 
 
 def excel_value(value: object) -> object:
@@ -294,9 +305,15 @@ def export_dynamic_documents(
 def export_document(
     doc_id: str,
     request: Request,
+<<<<<<< HEAD
     user: dict = Depends(get_current_user),
 ) -> StreamingResponse:
     row = authorized_document_row(doc_id, user)
+=======
+    user: dict = Depends(require_roles("admin", "super_admin")),
+) -> StreamingResponse:
+    row = get_document_row(doc_id)
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     fields = read_document_fields(row)
     structured_fields = [
         field for field in fields
@@ -417,6 +434,7 @@ def export_documents(
         alias="format",
     ),
     normalize: bool = False,
+<<<<<<< HEAD
     user: dict = Depends(get_current_user),
 ) -> StreamingResponse:
     if ids is None:
@@ -432,6 +450,21 @@ def export_documents(
                 ORDER BY uploaded_at DESC
                 """,
                 parameters,
+=======
+    user: dict = Depends(require_roles("admin", "super_admin")),
+) -> StreamingResponse:
+    if ids is None:
+        with connect_db() as conn:
+            rows = conn.execute(
+                """
+                SELECT id, filename, status, uploaded_at, fields_json,
+                       document_type, extraction_mode, row_layout
+                FROM documents
+                WHERE status = ?
+                ORDER BY uploaded_at DESC
+                """,
+                (status,),
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
             ).fetchall()
     else:
         requested_ids = [item.strip() for item in ids.split(",")]
@@ -442,24 +475,36 @@ def export_documents(
             )
         requested_ids = list(dict.fromkeys(requested_ids))
         found_rows: dict[str, sqlite3.Row] = {}
+<<<<<<< HEAD
         owner_filter = " AND owner_id = ?" if user["role"] == "user" else ""
+=======
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
         with connect_db() as conn:
             for offset in range(0, len(requested_ids), 900):
                 batch_ids = requested_ids[offset:offset + 900]
                 placeholders = ",".join("?" for _ in batch_ids)
+<<<<<<< HEAD
                 parameters = (
                     [*batch_ids, user["id"]]
                     if user["role"] == "user"
                     else batch_ids
                 )
+=======
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
                 batch_rows = conn.execute(
                     f"""
                     SELECT id, filename, status, uploaded_at, fields_json,
                            document_type, extraction_mode, row_layout
                     FROM documents
+<<<<<<< HEAD
                     WHERE id IN ({placeholders}){owner_filter}
                     """,
                     parameters,
+=======
+                    WHERE id IN ({placeholders})
+                    """,
+                    batch_ids,
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
                 ).fetchall()
                 found_rows.update({row["id"]: row for row in batch_rows})
 

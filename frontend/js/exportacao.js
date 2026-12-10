@@ -1,5 +1,13 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const $ = id => document.getElementById(id);
+<<<<<<< HEAD
+=======
+    const user = window.sedaGetUser?.() || {};
+    if (!["admin", "super_admin"].includes(user.role)) {
+        window.location.replace("./documentos.html");
+        return;
+    }
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 
     const body = $("exportDocumentsBody");
     const selectAll = $("exportSelectAll");

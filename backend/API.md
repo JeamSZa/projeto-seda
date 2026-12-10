@@ -95,17 +95,29 @@ formato e o comando de execução.
 | `GET` | `/documents` | Lista os documentos e seus metadados. |
 | `GET` | `/documents/{id}` | Retorna metadados e campos extraídos/editados. |
 | `GET` | `/document-types` | Lista tipos documentais e seus schemas provisórios. |
+<<<<<<< HEAD
 | `POST` | `/documents/{id}/reextract` | Reprocessa documento pendente ou com erro usando Gemini, ou local explicitamente. Usuários podem reextrair somente documentos próprios; admins e Super Admins podem reextrair qualquer documento. |
 | `GET` | `/export` | Exporta documentos aprovados como Excel; usuários exportam somente os próprios documentos. Colunas próprias/sugeridas também aceitam CSV, JSON e Word (`docx`) e `normalize=true`. |
+=======
+| `POST` | `/documents/{id}/reextract` | Reprocessa documento pendente ou com erro usando Gemini, ou local explicitamente. |
+| `GET` | `/export` | Exporta documentos aprovados como Excel; colunas próprias/sugeridas também aceitam CSV, JSON e Word (`docx`) e `normalize=true`. |
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 | `GET` | `/templates` | Lista os modelos de colunas salvos. |
 | `POST` | `/templates` | Cria (ou atualiza, se o nome já existir) um modelo: `{name, columns, row_layout}`. |
 | `DELETE` | `/templates/{id}` | Remove um modelo. |
 | `GET` | `/documents/{id}/locate?text=` | Localiza o texto no arquivo original: `{found, page, page_count, rects[{x,y,w,h}], method}` (coordenadas relativas de 0 a 1). |
 | `GET` | `/documents/{id}/pages/{n}/image` | Página `n` do original renderizada em PNG (`dpi` de 60 a 200). |
+<<<<<<< HEAD
 | `PUT` | `/documents/{id}` | Salva os campos e o estado de revisão. Usuários podem editar, aprovar e rejeitar somente documentos próprios. |
 | `DELETE` | `/documents/{id}` | Remove o registro e o arquivo enviado. Usuários podem excluir somente documentos próprios; admins e Super Admins podem excluir qualquer documento. |
 | `GET` | `/files/{id}` | Exibe o arquivo original. |
 | `GET` | `/documents/{id}/export` | Baixa os campos do documento em Excel; usuários podem exportar somente documentos próprios. |
+=======
+| `PUT` | `/documents/{id}` | Salva os campos e o estado de revisão. |
+| `DELETE` | `/documents/{id}` | Remove o registro e o arquivo enviado. |
+| `GET` | `/files/{id}` | Exibe o arquivo original. |
+| `GET` | `/documents/{id}/export` | Baixa os campos do documento em Excel. |
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 | `GET` | `/dashboard/summary` | Retorna métricas, série mensal e documentos recentes. |
 | `POST` | `/auth/login` | Autentica e retorna token JWT e dados do usuário. |
 | `GET` | `/auth/me` | Retorna o usuário autenticado. |
@@ -116,7 +128,10 @@ formato e o comando de execução.
 | `POST` | `/notifications/read-all` | Marca todas as notificações próprias como lidas. |
 | `GET/POST` | `/users` | Lista/cria usuários (Super Admin). |
 | `PUT` | `/users/{id}` | Altera nome, e-mail, perfil ou estado do usuário (Super Admin). |
+<<<<<<< HEAD
 | `DELETE` | `/users/{id}` | Exclui usuário (Super Admin); transfere documentos e modelos para quem executou a ação e remove as notificações do usuário. Não permite excluir a própria conta. |
+=======
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 | `POST` | `/users/{id}/reset-password` | Emite senha temporária (Super Admin). |
 | `GET` | `/audit-log` | Consulta auditoria (Super Admin). |
 
@@ -193,9 +208,16 @@ Falhas mapeadas:
 | HTTP | Significado |
 |---|---|
 | `400` | Configuração/requisição Gemini inválida; verifique provedor, chave e modelo. |
+<<<<<<< HEAD
 | `403` | Permissões ou restrições do projeto/chave. |
 | `404` | Modelo configurado indisponível/inexistente. |
 | `502` | Chave Gemini rejeitada ou resposta estruturada inválida do provedor. |
+=======
+| `401` | Chave Gemini rejeitada. |
+| `403` | Permissões ou restrições do projeto/chave. |
+| `404` | Modelo configurado indisponível/inexistente. |
+| `502` | Resposta estruturada inválida do provedor. |
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 | `503` | Falha transitória após retries ou circuit breaker aberto; inclui `Retry-After`. |
 | `428` | Confirmação de privacidade exigida no tier gratuito. |
 
@@ -295,11 +317,18 @@ preenchidos nem texto reconhecido, a API retorna `422`.
 ### Exportação em lote
 
 `GET /export` gera um arquivo em memória. Por padrão, exporta somente documentos
+<<<<<<< HEAD
 aprovados como `.xlsx`. Usuários comuns veem e exportam somente documentos de sua
 propriedade. Para exportar IDs específicos, informe-os separados por vírgula; eles
 precisam existir, pertencer ao usuário (quando aplicável) e corresponder ao status
 solicitado. O parâmetro `status` pode ser `approved`, `review`, `rejected` ou
 `error`. O parâmetro `format` aceita `xlsx`, `csv` ou `json`.
+=======
+aprovados como `.xlsx`. Para exportar IDs específicos, informe-os separados por
+vírgula; eles precisam existir e corresponder ao status solicitado. O parâmetro
+`status` pode ser `approved`, `review`, `rejected` ou `error`. O parâmetro
+`format` aceita `xlsx`, `csv` ou `json`.
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 
 ```text
 GET /export?status=approved&ids=<id1>,<id2>

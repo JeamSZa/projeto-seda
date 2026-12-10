@@ -244,6 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
             reset.textContent = "Redefinir senha";
             reset.setAttribute("aria-label", `Redefinir senha de ${user.name}`);
             actions.append(save, reset);
+<<<<<<< HEAD
             if (user.id !== signedInUser.id) {
                 const remove = document.createElement("button");
                 remove.type = "button";
@@ -253,6 +254,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 remove.setAttribute("aria-label", `Excluir usuário ${user.name}`);
                 actions.append(remove);
             }
+=======
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
             row.append(actions);
             body.append(row);
         });
@@ -356,6 +359,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+<<<<<<< HEAD
     async function deleteUser(row) {
         const id = row.dataset.userId;
         const user = users.find(item => String(item.id) === id);
@@ -381,6 +385,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+=======
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     async function loadAuditLog() {
         const entries = await sedaRequest("/audit-log?limit=50&offset=0");
         const body = $("auditTableBody");
@@ -409,7 +415,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const row = button.closest("tr");
         if (button.dataset.userAction === "save") saveUser(row);
         if (button.dataset.userAction === "reset-password") resetUserPassword(row);
+<<<<<<< HEAD
         if (button.dataset.userAction === "delete") deleteUser(row);
+=======
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
     });
 
     if (isSuperAdmin) {

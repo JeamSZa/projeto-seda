@@ -175,6 +175,7 @@ def update_user(
     return _public_user(row)
 
 
+<<<<<<< HEAD
 @router.delete("/users/{user_id}")
 def delete_user(
     user_id: int,
@@ -222,6 +223,8 @@ def delete_user(
     return {"message": "Usuário excluído.", "id": str(user_id)}
 
 
+=======
+>>>>>>> 452b32f2019b98a85add80a43670766b4ba3a0d0
 @router.post("/users/{user_id}/reset-password")
 def reset_password(
     user_id: int,
