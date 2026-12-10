@@ -292,6 +292,9 @@ criado automaticamente e não é necessário copiar os uploads.
 
 O banco e os uploads estão excluídos do Git. Faça cópias de segurança em local
 seguro se precisar preservar esses dados.
+Antes de enviar um commit, confira com `git status` se ele contém apenas
+arquivos do projeto; não force a inclusão de configurações privadas ou dados
+locais.
 
 ## API
 
