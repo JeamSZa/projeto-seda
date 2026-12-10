@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142a3b">
+    <title>S.E.D.A. | Configurações</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/app.css">
+    <link rel="stylesheet" href="css/configuracoes.css">
+</head>
+<body data-page="configuracoes">
+
+<div class="app-container">
+
+    <main class="main-content">
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> PREFERÊNCIAS DO SISTEMA</div>
+                    <h1>Configurações</h1>
+                    <p>Gerencie seu perfil, preferências e informações do sistema.</p>
+                </div>
+            </div>
+
+            <div class="settings-layout">
+
+                <!-- MENU DE CONFIGURAÇÕES -->
+                <aside class="settings-menu">
+                    <a href="#profileSection" class="settings-link active">
+                        <i class="bi bi-person-circle"></i>
+                        Meu perfil
+                    </a>
+
+                    <a href="#companySection" class="settings-link">
+                        <i class="bi bi-building"></i>
+                        Empresa
+                    </a>
+
+                    <a href="#preferencesSection" class="settings-link">
+                        <i class="bi bi-sliders"></i>
+                        Preferências
+                    </a>
+
+                    <a href="#securitySection" class="settings-link">
+                        <i class="bi bi-shield-lock"></i>
+                        Segurança
+                    </a>
+
+                    <a href="#systemSection" class="settings-link">
+                        <i class="bi bi-cpu"></i>
+                        Sistema
+                    </a>
+                    <a href="#usersSection" class="settings-link" id="userManagementNav" hidden>
+                        <i class="bi bi-people"></i>
+                        Gestão de usuários
+                    </a>
+                    <a href="#auditSection" class="settings-link" id="auditLogNav" hidden>
+                        <i class="bi bi-journal-text"></i>
+                        Auditoria
+                    </a>
+                </aside>
+
+                <div class="settings-content">
+
+                    <!-- PERFIL -->
+                    <section class="settings-card" id="profileSection">
+                        <div class="card-heading">
+                            <div class="heading-icon"><i class="bi bi-person"></i></div>
+                            <div>
+                                <h2>Meu perfil</h2>
+                                <p>Dados locais de exibição; não alteram a autenticação nem outras telas.</p>
+                            </div>
+                        </div>
+
+                        <form id="profileForm">
+                            <div class="profile-preview">
+                                <div class="large-avatar" id="profileInitials">JS</div>
+                                <div>
+                                    <strong id="profilePreviewName">João Silva</strong>
+                                    <span>Administrador do sistema</span>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="userName">Nome completo</label>
+                                    <input type="text" id="userName" placeholder="Digite seu nome" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="userEmail">E-mail</label>
+                                    <input type="email" id="userEmail" placeholder="seuemail@empresa.com" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="userRole">Cargo</label>
+                                    <input type="text" id="userRole" placeholder="Ex.: Administrador">
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="userPhone">Telefone</label>
+                                    <input type="tel" id="userPhone" placeholder="(00) 00000-0000">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-check-lg"></i> Salvar alterações
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- EMPRESA -->
+                    <section class="settings-card" id="companySection">
+                        <div class="card-heading">
+                            <div class="heading-icon"><i class="bi bi-building"></i></div>
+                            <div>
+                                <h2>Empresa</h2>
+                                <p>Dados demonstrativos salvos neste navegador; não alteram o processamento.</p>
+                            </div>
+                        </div>
+
+                        <form id="companyForm">
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="companyName">Nome da empresa</label>
+                                    <input type="text" id="companyName" placeholder="Nome da empresa">
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="companyDocument">CNPJ</label>
+                                    <input type="text" id="companyDocument" placeholder="00.000.000/0000-00">
+                                </div>
+
+                                <div class="form-field full-width">
+                                    <label for="companyEmail">E-mail institucional</label>
+                                    <input type="email" id="companyEmail" placeholder="contato@empresa.com">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-check-lg"></i> Salvar informações
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- PREFERÊNCIAS -->
+                    <section class="settings-card" id="preferencesSection">
+                        <div class="card-heading">
+                            <div class="heading-icon"><i class="bi bi-sliders"></i></div>
+                            <div>
+                                <h2>Preferências</h2>
+                                <p>Preferências salvas somente neste navegador.</p>
+                            </div>
+                        </div>
+
+                        <div class="preference-row">
+                            <div>
+                                <strong>Notificações do sistema</strong>
+                                <span>Ativar avisos automáticos e o indicador de pendências.</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="notificationsToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="preference-row">
+                            <div>
+                                <strong>Notificações de processamento</strong>
+                                <span>Exibir um aviso quando o envio e o processamento terminarem.</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="processingToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="preference-row">
+                            <div>
+                                <strong>Confirmação adicional antes de rejeitar</strong>
+                                <span>Exibir uma segunda confirmação antes de salvar a rejeição.</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="confirmationToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-save" id="savePreferences">
+                                <i class="bi bi-check-lg"></i> Salvar preferências
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- SEGURANÇA -->
+                    <section class="settings-card" id="securitySection">
+                        <div class="card-heading">
+                            <div class="heading-icon"><i class="bi bi-shield-lock"></i></div>
+                            <div>
+                                <h2>Segurança</h2>
+                                <p>Gerencie sua senha de acesso e revise os recursos de segurança disponíveis.</p>
+                            </div>
+                        </div>
+
+                        <div class="security-info">
+                            <div class="security-icon"><i class="bi bi-lock-fill"></i></div>
+                            <div>
+                                <strong>Conta autenticada</strong>
+                                <p>Seu acesso é validado pela API. A senha nunca é armazenada neste navegador.</p>
+                            </div>
+                        </div>
+
+                        <form id="changePasswordForm" class="password-form">
+                            <h3>Alterar senha</h3>
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="currentPassword">Senha atual</label>
+                                    <input type="password" id="currentPassword" autocomplete="current-password" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="newPassword">Nova senha</label>
+                                    <input type="password" id="newPassword" minlength="10" autocomplete="new-password" required>
+                                </div>
+                                <div class="form-field full-width">
+                                    <label for="confirmNewPassword">Confirme a nova senha</label>
+                                    <input type="password" id="confirmNewPassword" minlength="10" autocomplete="new-password" required>
+                                </div>
+                            </div>
+                            <div id="passwordFeedback" class="password-feedback" role="status" hidden></div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-key" aria-hidden="true"></i> Atualizar senha
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="security-item">
+                            <div>
+                                <strong>Autenticação de dois fatores</strong>
+                                <span>Recurso previsto para a integração de segurança.</span>
+                            </div>
+                            <span class="coming-soon">Em breve</span>
+                        </div>
+
+                        <div class="security-item">
+                            <div>
+                                <strong>Gerenciamento de sessões</strong>
+                                <span>Controle dos dispositivos conectados à conta.</span>
+                            </div>
+                            <span class="coming-soon">Em breve</span>
+                        </div>
+                    </section>
+
+                    <!-- SISTEMA -->
+                    <section class="settings-card" id="systemSection">
+                        <div class="card-heading">
+                            <div class="heading-icon"><i class="bi bi-cpu"></i></div>
+                            <div>
+                                <h2>Sistema</h2>
+                                <p>Informações gerais da aplicação.</p>
+                            </div>
+                        </div>
+
+                        <div class="system-info">
+                            <div class="system-logo">
+                                <i class="bi bi-buildings-fill"></i>
+                            </div>
+                            <div>
+                                <strong>S.E.D.A.</strong>
+                                <span>Sistema de Extração de Dados Automatizada</span>
+                            </div>
+                            <span class="version-badge">Versão 1.0</span>
+                        </div>
+
+                        <div class="system-details">
+                            <div>
+                                <span>Aplicação</span>
+                                <strong>S.E.D.A.</strong>
+                            </div>
+                            <div>
+                                <span>Versão</span>
+                                <strong>1.0.0</strong>
+                            </div>
+                            <div>
+                                <span>Ambiente</span>
+                                <strong>Desenvolvimento</strong>
+                            </div>
+                            <div>
+                                <span>Interface</span>
+                                <strong>Web responsiva</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="settings-card user-management-card" id="usersSection" hidden>
+                        <div class="card-heading">
+                            <div class="heading-icon"><i class="bi bi-people"></i></div>
+                            <div>
+                                <h2>Gestão de usuários</h2>
+                                <p>Crie contas e gerencie acesso e perfis. Novos usuários precisarão trocar a senha no primeiro acesso.</p>
+                            </div>
+                        </div>
+                        <form id="createUserForm" class="create-user-form">
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="newUserName">Nome completo</label>
+                                    <input type="text" id="newUserName" maxlength="120" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="newUserEmail">E-mail</label>
+                                    <input type="email" id="newUserEmail" maxlength="254" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="newUserPassword">Senha inicial (mínimo 10 caracteres)</label>
+                                    <input type="password" id="newUserPassword" minlength="10" autocomplete="new-password" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="newUserRole">Perfil</label>
+                                    <select id="newUserRole" class="form-select">
+                                        <option value="user">Usuário</option>
+                                        <option value="admin">Administrador</option>
+                                        <option value="super_admin">Super Admin</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-save">
+                                    <i class="bi bi-person-plus" aria-hidden="true"></i> Criar usuário
+                                </button>
+                            </div>
+                        </form>
+                        <div class="temporary-password" id="temporaryPasswordMessage" role="status" hidden></div>
+                        <div class="table-responsive">
+                            <table class="table user-table">
+                                <thead>
+                                    <tr>
+                                        <th>USUÁRIO</th>
+                                        <th>PERFIL</th>
+                                        <th>ATIVO</th>
+                                        <th>ÚLTIMO ACESSO</th>
+                                        <th>AÇÕES</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="settings-card audit-card" id="auditSection" hidden>
+                        <div class="card-heading">
+                            <div class="heading-icon"><i class="bi bi-journal-text"></i></div>
+                            <div>
+                                <h2>Log de auditoria</h2>
+                                <p>Eventos de autenticação e operações administrativas; sem senhas, tokens ou conteúdo de documentos.</p>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table audit-table">
+                                <thead>
+                                    <tr>
+                                        <th>DATA</th>
+                                        <th>USUÁRIO</th>
+                                        <th>AÇÃO</th>
+                                        <th>DOCUMENTO</th>
+                                        <th>IP</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="auditTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./js/session.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/layout.js?v=2"></script>
+<script src="js/configuracoes.js"></script>
+</body>
+</html>

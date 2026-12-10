@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142a3b">
+
+    <title>S.E.D.A. | Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/app.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+
+<body data-page="dashboard">
+
+<div class="app-container">
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- ÁREA DO DASHBOARD -->
+        <section class="dashboard-content">
+
+            <!-- TÍTULO -->
+            <div class="page-heading">
+
+                <div>
+                    <span class="page-eyebrow">
+                        <span></span> VISÃO GERAL
+                    </span>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Visualize seu progresso no S.E.D.A. e acompanhe
+                        seus documentos.
+                    </p>
+                </div>
+
+                <button class="btn-period" id="periodButton">
+                    <i class="bi bi-calendar-range"></i>
+                    <span>Últimos 6 meses</span>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+
+            </div>
+
+            <div class="dashboard-loading" id="dashboardLoading" role="status" aria-label="Carregando indicadores">
+                <span class="skeleton"></span>
+                <span class="skeleton"></span>
+                <span class="skeleton"></span>
+                <span class="skeleton"></span>
+                <span class="skeleton skeleton-chart"></span>
+                <span class="skeleton skeleton-chart"></span>
+            </div>
+
+            <!-- INDICADORES -->
+            <div class="metrics-grid" id="dashboardMetrics" hidden>
+
+                <div class="metric-card">
+
+                    <div class="metric-header">
+                        <div class="metric-icon blue-icon">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </div>
+
+                        <span class="metric-tag blue-tag">
+                            Geral
+                        </span>
+                    </div>
+
+                    <h2 id="dashboardTotal">0</h2>
+
+                    <p>Documentos Processados</p>
+
+                    <div class="metric-footer positive">
+                        <i class="bi bi-arrow-up-right"></i>
+                        <span>documentos cadastrados</span>
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <div class="metric-header">
+                        <div class="metric-icon gold-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <span class="metric-tag gold-tag">
+                            Atenção
+                        </span>
+                    </div>
+
+                    <h2 id="dashboardPending">0</h2>
+
+                    <p>Pendentes de Revisão</p>
+
+                    <div class="metric-footer warning">
+                        <i class="bi bi-arrow-up-right"></i>
+                        <span>aguardando conferência</span>
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <div class="metric-header">
+                        <div class="metric-icon green-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+
+                        <span class="metric-tag green-tag">
+                            Concluído
+                        </span>
+                    </div>
+
+                    <h2 id="dashboardApproved">0</h2>
+
+                    <p>Documentos Aprovados</p>
+
+                    <div class="metric-footer positive">
+                        <i class="bi bi-arrow-up-right"></i>
+                        <span>aprovados</span>
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <div class="metric-header">
+                        <div class="metric-icon navy-icon">
+                            <i class="bi bi-download"></i>
+                        </div>
+
+                        <span class="metric-tag navy-tag">
+                            Rejeitados / erros
+                        </span>
+                    </div>
+
+                    <h2 id="dashboardRejected">0</h2>
+
+                    <p>Documentos não aprovados</p>
+
+                    <div class="metric-footer positive">
+                        <i class="bi bi-arrow-up-right"></i>
+                        <span>rejeitados ou com erro</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRÁFICOS -->
+            <div class="charts-grid" id="dashboardCharts" hidden>
+
+                <!-- GRÁFICO DE BARRAS -->
+                <div class="dashboard-card processing-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>Processamento Documental</h3>
+                            <p>Quantidade de documentos processados</p>
+                        </div>
+
+                        <select id="chartPeriod" class="chart-select">
+                            <option value="6">Últimos 6 meses</option>
+                            <option value="4">Últimos 4 meses</option>
+                        </select>
+
+                    </div>
+
+                    <div class="chart-total">
+                        <strong id="chartTotal">0</strong>
+                        <span>documentos no período</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="processingChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- GRÁFICO DE ROSCA -->
+                <div class="dashboard-card status-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>Status dos Documentos</h3>
+                            <p>Distribuição dos documentos</p>
+                        </div>
+
+                        <button class="more-button" type="button" aria-label="Opções de status">
+                            <i class="bi bi-three-dots" aria-hidden="true"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="status-chart-content">
+
+                        <div class="donut-container">
+
+                            <canvas id="statusChart"></canvas>
+
+                            <div class="donut-center">
+                                <strong id="statusTotal">0</strong>
+                                <span>Total</span>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-legend">
+
+                            <div class="legend-item">
+                                <span class="legend-color approved-color"></span>
+                                <span>Aprovados</span>
+                                <strong id="statusApproved">0</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-color error-color"></span>
+                                <span>Pendentes</span>
+                                <strong id="statusPending">0</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-color rejected-color"></span>
+                                <span>Rejeitados</span>
+                                <strong id="statusRejected">0</strong>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color pending-color"></span>
+                                <span>Erros</span>
+                                <strong id="statusErrors">0</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="status-footer">
+                        <i class="bi bi-info-circle"></i>
+                        Dados atuais da API.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DOCUMENTOS RECENTES -->
+            <div class="dashboard-card recent-documents" id="recentDocumentsCard" hidden>
+
+                <div class="card-heading recent-heading">
+
+                    <div>
+                        <h3>Documentos Recentes</h3>
+                        <p>Acompanhe os últimos arquivos processados.</p>
+                    </div>
+
+                    <a href="./documentos.html" class="view-all">
+                        Ver todos
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table documents-table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>DOCUMENTO</th>
+                                <th>TIPO</th>
+                                <th>DATA DE ENVIO</th>
+                                <th>STATUS</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="documentTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-bottom">
+                    <span id="recentCount">Carregando documentos...</span>
+                    <span>Atualizado pela API</span>
+                </div>
+
+            </div>
+
+
+            <!-- RODAPÉ -->
+            <footer class="dashboard-footer">
+
+                <span>© 2026 S.E.D.A. - Sistema de Extração e Dados Automatizados</span>
+
+                <span>
+                    Desenvolvido para Otpro Capital | Sofipe Corretora
+                </span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- BIBLIOTECAS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./js/session.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/layout.js?v=2"></script>
+<script src="./js/dashboard.js"></script>
+</body>
+</html>

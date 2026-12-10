@@ -1,0 +1,414 @@
+body.login-page {
+    display: grid;
+    place-items: center;
+    padding: clamp(0rem, 3vw, 2rem);
+    background:
+        radial-gradient(ellipse at 10% 12%, rgb(53 111 145 / 10%), transparent 32rem),
+        var(--seda-canvas);
+}
+
+.login-container {
+    display: grid;
+    width: min(100%, 1120px);
+    min-height: min(720px, calc(100vh - 4rem));
+    grid-template-columns: minmax(0, 1fr) minmax(390px, 0.9fr);
+    overflow: hidden;
+    border: 1px solid var(--seda-border);
+    border-radius: var(--seda-radius-lg);
+    background: var(--seda-surface);
+    box-shadow: var(--seda-shadow-lg);
+}
+
+.brand-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+    padding: clamp(2rem, 6vw, 5rem);
+    overflow: hidden;
+    color: white;
+    background:
+        radial-gradient(ellipse at 95% 10%, rgb(90 143 171 / 40%), transparent 25rem),
+        linear-gradient(145deg, var(--seda-navy-deep), #1b4058);
+}
+
+.brand-section::after {
+    position: absolute;
+    right: -9rem;
+    bottom: -16rem;
+    width: 35rem;
+    height: 35rem;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 50%;
+    content: "";
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 34rem;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: clamp(4rem, 12vh, 8rem);
+}
+
+.logo-icon {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 1rem;
+    color: white;
+    background: rgb(255 255 255 / 9%);
+    font-size: 1.65rem;
+}
+
+.brand-logo h2 {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.brand-logo p {
+    margin: 0.2rem 0 0;
+    color: #c7d4dc;
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.gold-line {
+    display: block;
+    width: 2.8rem;
+    height: 0.2rem;
+    margin-bottom: 1.4rem;
+    border-radius: 99px;
+    background: #79aec7;
+}
+
+.brand-message h1 {
+    max-width: 13ch;
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1.13;
+}
+
+.brand-message h1 span {
+    color: #a9d2e3;
+}
+
+.brand-message p {
+    max-width: 28rem;
+    margin: 1.25rem 0 0;
+    color: #c7d4dc;
+    font-size: 1rem;
+}
+
+.brand-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: clamp(3rem, 9vh, 6rem);
+    color: #c7d4dc;
+    font-size: 0.8rem;
+}
+
+.brand-footer i {
+    color: #a9d2e3;
+    font-size: 1.1rem;
+}
+
+.form-section {
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    background: white;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 27rem;
+}
+
+.mobile-logo {
+    display: none;
+}
+
+.login-heading {
+    margin-bottom: 2rem;
+}
+
+.welcome-icon {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    place-items: center;
+    border-radius: 0.9rem;
+    color: var(--seda-accent);
+    background: rgb(53 111 145 / 10%);
+    font-size: 1.3rem;
+}
+
+.login-heading h2 {
+    margin: 0;
+    color: var(--seda-navy);
+    font-size: clamp(1.45rem, 3vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.login-heading p {
+    margin: 0.45rem 0 0;
+    color: var(--seda-muted);
+}
+
+#loginForm .form-group {
+    margin-bottom: 1.25rem;
+}
+
+#loginForm .form-group > label,
+.modal-body > .form-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--seda-navy);
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
+.input-container {
+    position: relative;
+}
+
+.input-container > i {
+    position: absolute;
+    top: 50%;
+    left: 0.9rem;
+    z-index: 1;
+    color: var(--seda-muted);
+    transform: translateY(-50%);
+}
+
+.input-container .form-control {
+    min-height: 3rem;
+    padding: 0.75rem 3rem;
+    border-radius: var(--seda-radius-sm);
+}
+
+.password-container .form-control,
+#loginForm .form-group:nth-of-type(2) .form-control {
+    padding-right: 3.25rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    z-index: 2;
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.5rem;
+    color: var(--seda-muted);
+    background: transparent;
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+    color: var(--seda-navy);
+    background: var(--seda-canvas);
+}
+
+.btn-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 3.1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-login .bi-arrow-right {
+    margin-left: auto;
+}
+
+.login-message {
+    margin-bottom: 0;
+    font-size: 0.86rem;
+}
+
+.login-footer {
+    margin-top: 2rem;
+    color: var(--seda-muted);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.login-footer p {
+    margin-bottom: 0.25rem;
+    color: var(--seda-slate);
+    font-weight: 600;
+}
+
+@media (min-width: 768px) and (max-height: 760px) {
+    body.login-page {
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        padding-block: 0.5rem;
+    }
+
+    .login-container {
+        height: calc(100vh - 1rem);
+        height: calc(100svh - 1rem);
+        min-height: 0;
+    }
+
+    .brand-section {
+        padding-block: clamp(0.75rem, 3vh, 1.75rem);
+    }
+
+    .brand-logo {
+        margin-bottom: clamp(1rem, 3.5vh, 2rem);
+    }
+
+    .brand-message h1 {
+        font-size: clamp(1.6rem, 4vh, 2.8rem);
+    }
+
+    .brand-footer {
+        margin-top: clamp(1rem, 3vh, 1.75rem);
+    }
+
+    .form-section {
+        padding-block: clamp(0.75rem, 2.5vh, 1.5rem);
+    }
+
+    .login-heading {
+        margin-bottom: clamp(0.75rem, 2.5vh, 1.25rem);
+    }
+
+    .welcome-icon {
+        margin-bottom: 0.75rem;
+    }
+
+    #loginForm .form-group {
+        margin-bottom: 0.75rem;
+    }
+
+    .btn-login {
+        min-height: 2.75rem;
+        margin-top: 1rem;
+    }
+
+    .login-footer {
+        margin-top: 0.75rem;
+    }
+}
+
+@media (min-width: 768px) and (max-height: 540px) {
+    .brand-logo {
+        margin-bottom: 0.75rem;
+    }
+
+    .brand-message h1 {
+        font-size: clamp(1.25rem, 3.5vh, 1.6rem);
+        line-height: 1.05;
+    }
+
+    .brand-message p,
+    .brand-footer,
+    .login-footer {
+        display: none;
+    }
+
+    .form-section {
+        padding-block: 0.5rem;
+    }
+
+    .login-heading {
+        margin-bottom: 0.5rem;
+    }
+
+    .welcome-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    #loginForm .form-group {
+        margin-bottom: 0.5rem;
+    }
+
+    .input-container .form-control {
+        min-height: 2.6rem;
+        padding-block: 0.5rem;
+    }
+
+    .btn-login {
+        min-height: 2.5rem;
+        margin-top: 0.75rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.login-page {
+        display: block;
+        padding: 0;
+        background: white;
+    }
+
+    .login-container {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .brand-section {
+        min-height: auto;
+        padding: 1.25rem 1.25rem 1.5rem;
+    }
+
+    .brand-logo {
+        margin-bottom: 1.5rem;
+    }
+
+    .logo-icon {
+        width: 2.7rem;
+        height: 2.7rem;
+        font-size: 1.3rem;
+    }
+
+    .brand-logo h2 {
+        font-size: 1.2rem;
+    }
+
+    .brand-message h1 {
+        max-width: 22ch;
+        font-size: clamp(1.5rem, 7vw, 2rem);
+    }
+
+    .brand-message p,
+    .brand-footer {
+        display: none;
+    }
+
+    .form-section {
+        display: block;
+        padding: 2rem 1.25rem;
+    }
+}

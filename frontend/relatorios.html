@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142a3b">
+    <title>S.E.D.A. | Relatórios</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/app.css">
+    <link rel="stylesheet" href="css/relatorios.css">
+</head>
+<body data-page="relatorios">
+
+<div class="app-container">
+
+    <main class="main-content">
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow"><span></span> ANÁLISE DE DADOS</div>
+                    <h1>Relatórios</h1>
+                    <p>Acompanhe os indicadores e gere relatórios detalhados.</p>
+                </div>
+
+                <button class="btn-export" id="exportButton">
+                    <i class="bi bi-download"></i>
+                    Exportar Relatório
+                </button>
+            </div>
+
+            <!-- INDICADORES -->
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon blue"><i class="bi bi-files"></i></div>
+                    <div>
+                        <span>Total de documentos</span>
+                        <strong id="totalCount">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green"><i class="bi bi-check-circle"></i></div>
+                    <div>
+                        <span>Aprovados</span>
+                        <strong id="approvedCount">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon red"><i class="bi bi-x-circle"></i></div>
+                    <div>
+                        <span>Rejeitados</span>
+                        <strong id="rejectedCount">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon yellow"><i class="bi bi-hourglass-split"></i></div>
+                    <div>
+                        <span>Pendentes</span>
+                        <strong id="pendingCount">0</strong>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon red"><i class="bi bi-exclamation-circle"></i></div>
+                    <div>
+                        <span>Erros de processamento</span>
+                        <strong id="errorCount">0</strong>
+                    </div>
+                </article>
+            </section>
+
+            <!-- VISÃO GERAL -->
+            <section class="report-card overview-card">
+                <div class="section-heading">
+                    <div>
+                        <h2><i class="bi bi-bar-chart-fill"></i> Visão Geral</h2>
+                        <p>Resumo dos processamentos no período selecionado.</p>
+                    </div>
+
+                    <div class="period-buttons">
+                        <button class="period-btn" data-period="7">7 dias</button>
+                        <button class="period-btn active" data-period="30">30 dias</button>
+                        <button class="period-btn" data-period="90">90 dias</button>
+                        <button class="period-btn" data-period="all">Todo período</button>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-area">
+                        <h3>Documentos por situação</h3>
+                        <div class="chart-container">
+                            <canvas id="documentsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="approval-area">
+                        <h3>Taxa de Aprovação</h3>
+
+                        <div class="approval-content">
+                            <div class="donut-container">
+                                <canvas id="approvalChart"></canvas>
+                                <div class="donut-center">
+                                    <strong id="approvalRate">0%</strong>
+                                </div>
+                            </div>
+
+                            <div class="chart-legend">
+                                <div>
+                                    <span class="legend-dot green-dot"></span>
+                                    <span>Aprovados</span>
+                                    <strong id="approvedLegend">0 (0%)</strong>
+                                </div>
+                                <div>
+                                    <span class="legend-dot red-dot"></span>
+                                    <span>Rejeitados</span>
+                                    <strong id="rejectedLegend">0 (0%)</strong>
+                                </div>
+                                <div>
+                                    <span class="legend-dot yellow-dot"></span>
+                                    <span>Pendentes</span>
+                                    <strong id="pendingLegend">0</strong>
+                                </div>
+                                <div>
+                                    <span class="legend-dot red-dot"></span>
+                                    <span>Erros</span>
+                                    <strong id="errorLegend">0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RELATÓRIOS DETALHADOS -->
+            <section class="report-card detailed-card">
+                <div class="section-heading detailed-heading">
+                    <div>
+                        <h2><i class="bi bi-list-task"></i> Relatórios Detalhados</h2>
+                        <p>Consulte os dados por período, cliente ou status.</p>
+                    </div>
+                </div>
+
+                <div class="filters-grid">
+                    <div class="filter-field">
+                        <label for="periodFilter">Período</label>
+                        <select id="periodFilter">
+                            <option value="7">Últimos 7 dias</option>
+                            <option value="30" selected>Últimos 30 dias</option>
+                            <option value="90">Últimos 90 dias</option>
+                            <option value="all">Todo o período</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="clientFilter">Cliente</label>
+                        <select id="clientFilter">
+                            <option value="all">Todos os clientes</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter">
+                            <option value="all">Todos os status</option>
+                            <option value="approved">Aprovados</option>
+                            <option value="rejected">Rejeitados</option>
+                            <option value="review">Pendentes</option>
+                            <option value="error">Erros</option>
+                            <option value="erro_extracao">Erro na extração</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-generate" id="generateButton">
+                        <i class="bi bi-search"></i>
+                        Gerar Relatório
+                    </button>
+                </div>
+
+                <div class="report-results">
+                    <div class="results-header">
+                        <div>
+                            <h3>Resultado da consulta</h3>
+                            <p id="resultDescription">Exibindo todos os documentos encontrados.</p>
+                        </div>
+                        <span class="result-count" id="resultCount">0 registros</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>DOCUMENTO</th>
+                                    <th>CLIENTE</th>
+                                    <th>VALOR</th>
+                                    <th>STATUS</th>
+                                    <th>DATA</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="empty-state" id="emptyState" hidden>
+                        <i class="bi bi-inbox"></i>
+                        <strong>Nenhum documento encontrado</strong>
+                        <span>Altere os filtros e tente novamente.</span>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./js/session.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/layout.js?v=2"></script>
+<script src="js/relatorios.js"></script>
+</body>
+</html>
