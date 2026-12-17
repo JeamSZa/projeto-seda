@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S.E.D.A. | Redirecionando</title>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const oldHash = window.location.hash.replace(/^#/, "");
+      if (oldHash.includes("=")) {
+        new URLSearchParams(oldHash).forEach((value, key) => { if (!params.has(key)) params.set(key, value); });
+      } else if (oldHash && "dashboard.html" === "conferencia.html" && !params.has("id")) {
+        params.set("id", oldHash);
+      } else if (oldHash) {
+        params.set("return_hash", oldHash);
+      }
+      let route = "extracoes";
+      if ("dashboard.html" === "documentos.html" && params.has("id")) route = "revisar";
+      Object.entries({}).forEach(([key, value]) => { if (!params.has(key)) params.set(key, value); });
+      const query = params.toString();
+      window.location.replace("./app.html#" + route + (query ? "?" + query : ""));
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecionando para a nova interface do S.E.D.A.…</p>
+  <p><a href="./app.html#extracoes">Continuar</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[project]
+name = "seda"
+version = "1.0.0"
+description = "Sistema local de extração, revisão humana e exportação de documentos financeiros."
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["documentos", "extração", "gemini", "ocr", "revisão"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+]
+
+# As dependências executáveis ficam fixadas em backend/requirements.txt e
+# backend/requirements-dev.txt para a instalação local e para o Docker.
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [
+  ".git",
+  ".venv",
+  "venv",
+  "__pycache__",
+  "backend/uploads",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.format]
+line-ending = "lf"

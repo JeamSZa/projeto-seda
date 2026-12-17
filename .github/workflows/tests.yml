@@ -1,0 +1,80 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python 3.12
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-dev.txt
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar Tesseract OCR (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-por
+
+      # No Windows, a CI valida aplicação, frontend e testes que não dependem
+      # do executável de OCR. Testes específicos de OCR devem ser pulados
+      # quando o Tesseract/idioma por não estiver disponível.
+      - name: Instalar dependências Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements-dev.txt
+
+      - name: Verificar dependências instaladas
+        run: python -m pip check
+
+      - name: Executar Ruff
+        run: python -m ruff check backend
+
+      - name: Verificar formatação com Ruff
+        run: python -m ruff format --check backend
+
+      - name: Verificar sintaxe do JavaScript
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(frontend/js/*.js)
+          if ((${#files[@]} == 0)); then
+            echo "Nenhum arquivo JavaScript encontrado."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            echo "node --check $file"
+            node --check "$file"
+          done
+
+      - name: Executar testes do frontend
+        run: node --test frontend/tests/review-smoke.test.mjs
+
+      - name: Executar testes do backend
+        run: python -m unittest discover -s backend/tests -v

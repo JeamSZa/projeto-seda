@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="S.E.D.A. — extração, revisão e exportação de documentos.">
+  <title>S.E.D.A. | Entrar</title>
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="login-page">
+  <a class="skip-link" href="#loginTitle">Pular para o formulário</a>
+  <main class="login-shell">
+    <section class="login-brand" aria-labelledby="brandTitle">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v5h5M8 13h8M8 17h5"/></svg>
+        </span>
+        <span>
+          <strong id="brandTitle">S.E.D.A.</strong>
+          <small>Sistema de Extração e Dados Automatizados</small>
+        </span>
+      </div>
+      <div class="login-brand-copy">
+        <p class="eyebrow eyebrow-light">Documento → revisão → planilha</p>
+        <h1>Extraia com o Gemini. Confira antes de exportar.</h1>
+        <p>Envie arquivos, revise cada campo ao lado do original e gere a planilha somente depois da sua aprovação.</p>
+        <ol class="login-flow" aria-label="Fluxo do sistema">
+          <li><span>1</span> Enviar</li>
+          <li><span>2</span> Extrair</li>
+          <li><span>3</span> Revisar</li>
+          <li><span>4</span> Exportar</li>
+        </ol>
+      </div>
+      <p class="login-brand-foot">Acesso restrito à equipe autorizada.</p>
+    </section>
+
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <div class="mobile-brand" aria-hidden="true"><span class="brand-mark small">S</span><strong>S.E.D.A.</strong></div>
+
+        <div id="loginSection">
+          <p class="eyebrow">Bem-vindo de volta</p>
+          <h2 id="loginTitle" tabindex="-1">Acesse sua conta</h2>
+          <p class="muted">Use o e-mail cadastrado pelo administrador da empresa.</p>
+          <form id="loginForm" class="form" novalidate>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input class="input" id="email" name="email" type="email" autocomplete="username"
+                     autocapitalize="none" spellcheck="false" placeholder="nome@empresa.com" required>
+            </div>
+            <div class="field">
+              <label for="password">Senha</label>
+              <div class="password-wrap">
+                <input class="input" id="password" name="password" type="password"
+                       autocomplete="current-password" placeholder="Digite sua senha" required>
+                <button class="icon-button password-toggle" id="togglePassword" type="button"
+                        aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+              </div>
+            </div>
+            <div class="alert alert-danger" id="loginMessage" role="alert" hidden></div>
+            <button class="btn btn-primary btn-lg btn-block" id="loginSubmit" type="submit">
+              <span>Entrar</span><span class="spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+          <p class="login-note">A sessão fica somente nesta aba do navegador.</p>
+        </div>
+
+        <div id="changePasswordSection" hidden>
+          <p class="eyebrow">Primeiro acesso</p>
+          <h2 id="changePasswordTitle" tabindex="-1">Crie uma nova senha</h2>
+          <p class="muted">Sua senha temporária precisa ser substituída antes de continuar.</p>
+          <form id="changePasswordForm" class="form" novalidate>
+            <div class="field">
+              <label for="currentPassword">Senha temporária atual</label>
+              <input class="input" id="currentPassword" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="newPassword">Nova senha</label>
+              <div class="password-wrap">
+                <input class="input" id="newPassword" type="password" autocomplete="new-password"
+                       minlength="10" maxlength="72" required aria-describedby="newPasswordHint">
+                <button class="icon-button password-toggle" id="toggleNewPassword" type="button"
+                        aria-label="Mostrar nova senha" aria-pressed="false">Mostrar</button>
+              </div>
+              <small class="field-hint" id="newPasswordHint">Use pelo menos 10 caracteres.</small>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirmar nova senha</label>
+              <input class="input" id="confirmPassword" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="alert alert-danger" id="changePasswordMessage" role="alert" hidden></div>
+            <button class="btn btn-primary btn-lg btn-block" id="changePasswordSubmit" type="submit">
+              <span>Salvar e entrar</span><span class="spinner" aria-hidden="true" hidden></span>
+            </button>
+            <button class="btn btn-ghost btn-block" id="cancelPasswordChange" type="button">Cancelar e sair</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="./js/session.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+</html>
